@@ -1,9 +1,61 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
 <head>
   <meta charset="UTF-8" />
   <title>Список туров</title>
   <link rel="stylesheet" th:href="@{/css/styles.css}" />
+  <style>
+    /* --- Модальное окно для USER --- */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-content {
+      background: var(--card);
+      padding: 30px 40px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content h2 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-content button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .modal-content button:hover {
+      background: var(--accent-light);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
 <div class="container">
@@ -12,7 +64,8 @@
     <p class="subtitle">Добавляйте, редактируйте и удаляйте туры</p>
   </header>
 
-  <section class="form-section">
+  <!-- Форма добавления доступна только ADMIN -->
+  <section class="form-section" sec:authorize="hasRole('ADMIN')">
     <h2>Добавить тур</h2>
     <form th:action="@{/tours}" th:object="${tour}" method="post" class="form">
       <label>Пункт назначения
@@ -52,14 +105,41 @@
         <td th:text="${t.destination}">Paris</td>
         <td th:text="${t.price}">1000.00</td>
         <td th:text="${t.departureDate}">2025-01-01</td>
+
         <td>
-          <a th:href="@{'/tours/edit/' + ${t.id}}">Редактировать</a> |
-          <a th:href="@{'/tours/delete/' + ${t.id}}" onclick="return confirm('Удалить этот тур?');">Удалить</a>
+          <!-- Если ADMIN -->
+          <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{'/tours/edit/' + ${t.id}}">Редактировать</a> |
+            <a th:href="@{'/tours/delete/' + ${t.id}}" onclick="return confirm('Удалить этот тур?');">Удалить</a>
+          </span>
+
+          <!-- Если USER -->
+          <span sec:authorize="hasRole('USER')">
+            <a href="#" onclick="showAccessDenied()">Редактировать</a> |
+            <a href="#" onclick="showAccessDenied()">Удалить</a>
+          </span>
         </td>
       </tr>
       </tbody>
     </table>
   </section>
 </div>
+
+<div id="accessDeniedModal" class="modal">
+  <div class="modal-content">
+    <h2>Доступ запрещён</h2>
+    <p>У вас нет прав для выполнения этого действия.</p>
+    <button onclick="closeModal()">Ок</button>
+  </div>
+</div>
+
+<script>
+  function showAccessDenied() {
+    document.getElementById('accessDeniedModal').style.display = 'flex';
+  }
+  function closeModal() {
+    document.getElementById('accessDeniedModal').style.display = 'none';
+  }
+</script>
 </body>
 </html>

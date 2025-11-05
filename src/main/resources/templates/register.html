@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация</h1>
+    <form th:action="@{/register}" th:object="${user}" method="post" class="form">
+        <label>Имя пользователя
+            <input type="text" th:field="*{username}" required>
+        </label>
+        <label>Пароль
+            <input type="password" th:field="*{password}" required>
+        </label>
+        <button type="submit">Зарегистрироваться</button>
+        <a th:href="@{/login}" class="btn-secondary">Назад</a>
+    </form>
+</div>
+</body>
+</html>

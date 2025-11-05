@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <style>
+        body {
+            background: linear-gradient(180deg, var(--bg), #e1f5fe);
+            font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+
+        .login-container {
+            background: var(--card);
+            padding: 40px 50px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            width: 380px;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        h1 {
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #2b3e50;
+        }
+
+        input {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cfdfe8;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0,150,136,0.1);
+            outline: none;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-light);
+        }
+
+        .error {
+            color: #e53935;
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            margin-top: 16px;
+            text-align: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h1>Вход</h1>
+
+    <form th:action="@{/login}" method="post">
+        <label>Email
+            <input type="email" name="username" required placeholder="example@example.com">
+        </label>
+
+        <label>Пароль
+            <input type="password" name="password" required placeholder="Введите пароль">
+        </label>
+
+        <button type="submit">Войти</button>
+    </form>
+
+    <div class="error" th:if="${param.error}">
+        Неверный e-mail или пароль. Попробуйте снова.
+    </div>
+
+</div>
+
+</body>
+</html>
