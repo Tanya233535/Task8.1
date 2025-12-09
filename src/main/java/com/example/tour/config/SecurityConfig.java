@@ -35,13 +35,10 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // ADMIN может всё
+                        .requestMatchers("/api/**").permitAll()
                         .requestMatchers("/tours/add/**", "/tours/delete/**", "/tours/edit/**", "/tours/update/**").hasRole("ADMIN")
-                        // USER и ADMIN могут просматривать туры
                         .requestMatchers("/tours", "/tours/**").hasAnyRole("USER", "ADMIN")
-                        // login и register доступны всем
                         .requestMatchers("/login", "/register", "/css/**").permitAll()
-                        // остальное — требует авторизации
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

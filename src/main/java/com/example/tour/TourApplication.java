@@ -39,7 +39,7 @@ public class TourApplication {
 				userRepository.save(user);
 			}
 
-			// Добавляем несколько туров, если их нет
+
 			if (tourRepository.findAll().isEmpty()) {
 				Tour paris = new Tour();
 				paris.setDestination("Париж, Франция");
